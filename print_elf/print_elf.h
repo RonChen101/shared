@@ -1,8 +1,8 @@
 #ifndef ELF_H
 #define ELF_H
 
-#define macro_to_string(x) #x
- 
+#define macro_name(macro) [macro] = #macro
+
 #include <stdint.h>
 #define EI_NIDENT 16
 // 32-Bit Data Types

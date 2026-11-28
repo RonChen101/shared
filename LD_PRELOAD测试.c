@@ -7,7 +7,7 @@ main ()
 	int * a = malloc (2 * sizeof (int));
 	free (a);
 
-//	printf ("我调用了malloc吗？\n");
+	printf ("我调用了malloc吗？\n");
 
 	return 0;
 }

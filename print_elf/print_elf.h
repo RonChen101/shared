@@ -3,7 +3,9 @@
 
 #define macro_name(macro) [macro] = #macro
 
+#include <stdbool.h>
 #include <stdint.h>
+#include <stdio.h>
 #define EI_NIDENT 16
 // 32-Bit Data Types
 typedef	uint32_t	Elf32_Addr;		// Unsigned program address
@@ -487,6 +489,51 @@ typedef struct {
 	Elf64_Sxword	r_addend;
 } Elf64_Rela;
 
+extern FILE * elf_file;
+extern uint8_t host_data;
+extern uint8_t ei_class, ei_data;
+extern uint64_t e_entry, e_phoff, e_shoff;
+extern uint16_t e_phentsize, e_phnum, e_shentsize, e_shnum, e_shstrndx;
+extern uint64_t symtab_offset, symtab_entsize;
+extern size_t symtab_num;
+extern uint32_t symtab_link;
+
+extern Elf32_Ehdr * elf32_ehdr;
+extern Elf32_Shdr ** elf32_shdr_table;
+extern Elf32_Sym ** elf32_symbol_table;
+extern Elf64_Ehdr * elf64_ehdr;
+extern Elf64_Shdr ** elf64_shdr_table;
+extern Elf64_Sym ** elf64_symbol_table;
+
+int is_elf (void);
+void host_is_little_endian (void);
+void get_ei_class (void);
+void get_ei_data (void);
+void print_e_ident (void);
+void print_sh_type (uint32_t sh_type);
+void print_st_bind (uint8_t st_bind);
+void print_st_type (uint8_t st_type);
+void print_st_visibility (uint8_t st_visibility);
+void print_st_shndx (uint16_t st_shndx);
+char * read_string_table (uint64_t offset, uint64_t size);
+bool read_elf_data (uint64_t offset, void * buffer, size_t size);
+bool elf_table_fits (uint64_t offset, uint64_t count, uint64_t entry_size);
+void reset_symbol_table (void);
+bool set_symbol_table (uint64_t offset, uint64_t size, uint64_t entry_size,
+                       uint32_t link, size_t symbol_size, size_t pointer_size);
+
+bool get_elf32_header (void);
+void print_elf32_header (void);
+bool get_elf32_section_header_table (void);
+void print_elf32_section_header_table (void);
+bool get_elf32_symbol_table (void);
+
+bool get_elf64_header (void);
+void print_elf64_header (void);
+bool get_elf64_section_header_table (void);
+void print_elf64_section_header_table (void);
+bool get_elf64_symbol_table (void);
+void print_elf64_symbol_table (void);
 
 #endif
 
